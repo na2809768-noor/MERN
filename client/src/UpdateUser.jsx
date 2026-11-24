@@ -13,7 +13,7 @@ function UpdateUser() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        axios.get("https://mern-peach-pi.vercel.app/getUser/" + id)
+        axios.get("https://mern-5jbpy7myi-travel-tou.vercel.app/getUser/" + id)
             .then(result => {
                 setName(result.data.name);
                 setEmail(result.data.email);
@@ -25,7 +25,7 @@ function UpdateUser() {
     const Update = (e) => {
         e.preventDefault();
 
-        axios.put("https://mern-peach-pi.vercel.app/updateUser/" + id, {
+        axios.put("https://mern-5jbpy7myi-travel-tou.vercel.app/updateUser/" + id, {
             name,
             email,
             age
