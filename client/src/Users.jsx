@@ -11,15 +11,15 @@ function Users() {
             .then(result => {
                 setUsers(Array.isArray(result.data) ? result.data : []);
             })
-            .catch(err => console.log(err));
+            .catch(err => console.log(err.response?.data || err.message));
     }, []);
 
     const handleDelete = (id) => {
         axios.delete("https://mern-fawn-psi.vercel.app/deleteUser/" + id)
             .then(() => {
-                setUsers(users.filter(user => user._id !== id));
+                setUsers(prevUsers => prevUsers.filter(user => user._id !== id));
             })
-            .catch(err => console.log(err));
+            .catch(err => console.log(err.response?.data || err.message));
     };
 
     return (
