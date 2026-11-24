@@ -12,7 +12,7 @@ function CreateUser() {
     const Submit = (e) => {
         e.preventDefault();
 
-        axios.post("http://localhost:3001/createUser", {
+        axios.post("https://mern-peach-pi.vercel.app/createUser", {
             name,
             email,
             age
