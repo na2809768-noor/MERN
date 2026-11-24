@@ -12,7 +12,7 @@ function CreateUser() {
     const Submit = (e) => {
         e.preventDefault();
 
-        axios.post("https://mern-5jbpy7myi-travel-tou.vercel.app/createUser", {
+        axios.post("https://mern-fawn-psi.vercel.app/createUser", {
             name,
             email,
             age
