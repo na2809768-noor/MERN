@@ -8,14 +8,7 @@ const UserModel = require('./models/Users');
 
 const app = express();
 
-app.use(cors({
-    origin: [
-        'https://mern-1mtk-hoaksu0x1-travel-tou.vercel.app',
-        'https://mern-1mtk.vercel.app'
-    ],
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    credentials: true
-}));
+app.use(cors());
 app.use(express.json());
 
 mongoose.connect(process.env.MONGO_URI)
