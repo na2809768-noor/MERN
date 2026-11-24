@@ -7,7 +7,7 @@ function Users() {
     const [users, setUsers] = useState([]);
 
     useEffect(() => {
-        axios.get("https://mern-5jbpy7myi-travel-tou.vercel.app/")
+        axios.get("https://mern-fawn-psi.vercel.app/")
             .then(result => {
                 setUsers(Array.isArray(result.data) ? result.data : []);
             })
@@ -15,7 +15,7 @@ function Users() {
     }, []);
 
     const handleDelete = (id) => {
-        axios.delete("https://mern-5jbpy7myi-travel-tou.vercel.app/deleteUser/" + id)
+        axios.delete("https://mern-fawn-psi.vercel.app/deleteUser/" + id)
             .then(() => {
                 setUsers(users.filter(user => user._id !== id));
             })
