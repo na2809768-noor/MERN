@@ -19,7 +19,7 @@ function UpdateUser() {
                 setEmail(result.data.email);
                 setAge(result.data.age);
             })
-            .catch(err => console.log(err));
+            .catch(err => console.log(err.response?.data || err.message));
     }, [id]);
 
     const Update = (e) => {
@@ -34,7 +34,7 @@ function UpdateUser() {
             console.log(result);
             navigate("/");
         })
-        .catch(err => console.log(err));
+        .catch(err => console.log(err.response?.data || err.message));
     };
 
     return (
