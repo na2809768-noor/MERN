@@ -19,7 +19,10 @@ mongoose.connect(process.env.MONGO_URI)
 app.get('/', (req, res) => {
     UserModel.find({})
         .then(users => res.json(users))
-        .catch(err => res.json(err));
+        .catch(err => {
+            console.log("Get Users Error:", err);
+            res.status(500).json({ message: err.message });
+        });
 });
 
 
