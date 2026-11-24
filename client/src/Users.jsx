@@ -7,7 +7,7 @@ function Users() {
     const [users, setUsers] = useState([]);
 
     useEffect(() => {
-        axios.get("http://localhost:3001/")
+        axios.get("https://mern-peach-pi.vercel.app/")
             .then(result => {
                 setUsers(Array.isArray(result.data) ? result.data : []);
             })
@@ -15,7 +15,7 @@ function Users() {
     }, []);
 
     const handleDelete = (id) => {
-        axios.delete("http://localhost:3001/deleteUser/" + id)
+        axios.delete("https://mern-peach-pi.vercel.app/deleteUser/" + id)
             .then(() => {
                 setUsers(users.filter(user => user._id !== id));
             })
